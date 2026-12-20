@@ -1,0 +1,33 @@
+{
+  "first_id": 3640221578,
+  "last_id": 3640247690,
+  "events": 26113,
+  "duplicates": 0,
+  "gaps": [
+    {
+      "first": 3640221673,
+      "last": 3640221799,
+      "received": 127,
+      "repaired": true,
+      "seconds": 0.5160000000032596
+    }
+  ],
+  "rest_events": 127,
+  "websocket_events": 25986,
+  "started": "2026-12-19T23:38:53.631929+00:00",
+  "archive": ".runtime\\live\\BTCUSDT-1797723533631929500.jsonl",
+  "duration_requested": 1800.0,
+  "symbol": "BTCUSDT",
+  "passed": true,
+  "disconnect": {
+    "before": 3640221672,
+    "at_seconds": 30.735000000000582,
+    "after": 3640221800,
+    "recovered_seconds": 5.7189999999973224,
+    "missing": 127
+  },
+  "connections": 2,
+  "transient_errors": [],
+  "status": "finished",
+  "elapsed_seconds": 1802.0
+}

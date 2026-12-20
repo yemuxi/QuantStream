@@ -1,0 +1,286 @@
+{
+  "uid": "quantstream",
+  "title": "QuantStream | BTCUSDT replay",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "行情价格与成交量",
+      "type": "timeseries",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 10,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "qs-prom"
+      },
+      "targets": [
+        {
+          "expr": "qs_price",
+          "legendFormat": "价格 {{symbol}} {{interval_min}}m",
+          "refId": "A"
+        },
+        {
+          "expr": "qs_volume",
+          "legendFormat": "成交量 {{symbol}} {{interval_min}}m",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      }
+    },
+    {
+      "title": "Replay events, availability lag (ms), uncovered trades",
+      "type": "timeseries",
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "h": 10,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "qs-prom"
+      },
+      "targets": [
+        {
+          "expr": "qs_events_total",
+          "legendFormat": "Replay events",
+          "refId": "A"
+        },
+        {
+          "expr": "qs_latency_ms",
+          "legendFormat": "延迟",
+          "refId": "B"
+        },
+        {
+          "expr": "qs_lag",
+          "legendFormat": "积压（条）",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      }
+    },
+    {
+      "title": "因子值与差异",
+      "type": "timeseries",
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "h": 10,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "qs-prom"
+      },
+      "targets": [
+        {
+          "expr": "qs_factor_value",
+          "legendFormat": "因子 {{symbol}} {{factor}} {{interval_min}}m",
+          "refId": "A"
+        },
+        {
+          "expr": "qs_factor_diff",
+          "legendFormat": "差异 {{symbol}} {{factor}} {{interval_min}}m",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      }
+    },
+    {
+      "title": "Replay quality and scrape status",
+      "type": "timeseries",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "h": 10,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "qs-prom"
+      },
+      "targets": [
+        {
+          "expr": "qs_quality_errors_total",
+          "legendFormat": "Rejected or duplicate",
+          "refId": "A"
+        },
+        {
+          "expr": "max(qs_factor_diff)",
+          "legendFormat": "Max absolute factor error",
+          "refId": "B"
+        },
+        {
+          "expr": "up{job=\"quantstream\"}",
+          "legendFormat": "采集在线",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "started_utc": "2026-12-19T23:46:47.284215+00:00",
+  "source_sha256": {
+    "api.py": "737d65137430f4d138d19054043d0a479242fa42afcb2aba228c19d66f10aa26",
+    "benchmark.py": "01ac82ac7bf91b2736e9bd627712dfc58b72d7ed8a98b2fded71638bb68be6d5",
+    "factors.py": "6db0d0ae8d058c56522179f9bdb43d2d52805c171b4b76f1faba3c850d759e31",
+    "integration.py": "55656ca3227620d177b6aa9eab576ae7ccb09be3b270e1dee84becd22dcd1f1e",
+    "live.py": "bfef9052710e49a77cb7601e4a225b9990cbb942aaba62315839502bcfc6ab42",
+    "pipeline.py": "420a528dd44f080b6a7d12b6faa3649b54b3c352b82e7aa2b8ba720d1207e1e1",
+    "recovery.py": "0f9d1ca4e5751ea29b44ea1d450293e449fdedb3dec01dad48bec3db83a9b8cb",
+    "reference.py": "fd4b89a1d75a1b622ee02a55c0145922849163a385c01ede8285463a595e62f0",
+    "replay.py": "6d12f4e2987dec1a392513034ef555e3c174692f8b7654196ee7e95337b50e1b",
+    "sdk.py": "8f57b2fdae46b61c8df78e0eff5fe2b3cf6c5a35421eae6df8577cf3519013b4",
+    "verify.py": "e57d908c89425071caa7f0c884f4389eb1ec0f05fe9fd90e957d06d153521de7"
+  },
+  "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "dataset": "2024-12-01.parquet",
+  "dataset_version": "e2531f88fbdfc616b07baede5184e4221067c1ecb3452816040fbdde9576e070",
+  "symbol": "BTCUSDT",
+  "method": "Five serial fresh processes. Unpaced Parquet decode through Stream.finish including per-trade instrumentation. Stable excludes first 10% by count. Latency times every Stream.push only. Process peak RSS through finish. Recovery times JSON checkpoint read and restore plus second half replay through finish in the same process. No external sink.",
+  "median": {
+    "throughput_eps": 631630.7775037787,
+    "stable_throughput_eps": 641754.8191669971,
+    "push_latency_us": {
+      "p50": 1.0,
+      "p95": 1.2,
+      "p99": 2.0,
+      "p99.9": 66.5
+    },
+    "recovery_ms": 467.0082
+  },
+  "max_peak_rss_bytes": 83726336,
+  "runs": [
+    {
+      "pid": 12780,
+      "trades": 731065,
+      "bars": 1728,
+      "elapsed_s": 1.1166365,
+      "throughput_eps": 654702.7613731058,
+      "warmup_trades": 73106,
+      "stable_throughput_eps": 659479.6942269178,
+      "push_latency_us": {
+        "p50": 1.0,
+        "p95": 1.1,
+        "p99": 1.9,
+        "p99.9": 54.4
+      },
+      "peak_rss_bytes": 82526208,
+      "recovery": {
+        "offset": 365532,
+        "replayed": 365533,
+        "save_ms": 0.8338,
+        "restore_ms": 0.784,
+        "recovery_ms": 444.518,
+        "output_and_state_match": true
+      },
+      "output_sha256": "ef26007c71caad97b0f87ab39476c1dc85b6acd4183051c27664d666d0bc284a"
+    },
+    {
+      "pid": 32848,
+      "trades": 731065,
+      "bars": 1728,
+      "elapsed_s": 1.1271078,
+      "throughput_eps": 648620.3005604255,
+      "warmup_trades": 73106,
+      "stable_throughput_eps": 652479.5420537865,
+      "push_latency_us": {
+        "p50": 1.0,
+        "p95": 1.1,
+        "p99": 2.0,
+        "p99.9": 57.7
+      },
+      "peak_rss_bytes": 83726336,
+      "recovery": {
+        "offset": 365532,
+        "replayed": 365533,
+        "save_ms": 1.565,
+        "restore_ms": 1.2944,
+        "recovery_ms": 554.6564,
+        "output_and_state_match": true
+      },
+      "output_sha256": "ef26007c71caad97b0f87ab39476c1dc85b6acd4183051c27664d666d0bc284a"
+    },
+    {
+      "pid": 39160,
+      "trades": 731065,
+      "bars": 1728,
+      "elapsed_s": 1.2985688,
+      "throughput_eps": 562977.4872151556,
+      "warmup_trades": 73106,
+      "stable_throughput_eps": 562104.692115307,
+      "push_latency_us": {
+        "p50": 1.0,
+        "p95": 1.6,
+        "p99": 2.5,
+        "p99.9": 80.6
+      },
+      "peak_rss_bytes": 81289216,
+      "recovery": {
+        "offset": 365532,
+        "replayed": 365533,
+        "save_ms": 0.8479,
+        "restore_ms": 0.7499,
+        "recovery_ms": 489.9099,
+        "output_and_state_match": true
+      },
+      "output_sha256": "ef26007c71caad97b0f87ab39476c1dc85b6acd4183051c27664d666d0bc284a"
+    },
+    {
+      "pid": 15604,
+      "trades": 731065,
+      "bars": 1728,
+      "elapsed_s": 1.1906195,
+      "throughput_eps": 614020.6841900372,
+      "warmup_trades": 73106,
+      "stable_throughput_eps": 617179.8880996269,
+      "push_latency_us": {
+        "p50": 1.0,
+        "p95": 1.5,
+        "p99": 2.3,
+        "p99.9": 67.97440000004136
+      },
+      "peak_rss_bytes": 82796544,
+      "recovery": {
+        "offset": 365532,
+        "replayed": 365533,
+        "save_ms": 0.9062,
+        "restore_ms": 0.8123,
+        "recovery_ms": 465.1437,
+        "output_and_state_match": true
+      },
+      "output_sha256": "ef26007c71caad97b0f87ab39476c1dc85b6acd4183051c27664d666d0bc284a"
+    },
+    {
+      "pid": 40068,
+      "trades": 731065,
+      "bars": 1728,
+      "elapsed_s": 1.1574246,
+      "throughput_eps": 631630.7775037787,
+      "warmup_trades": 73106,
+      "stable_throughput_eps": 641754.8191669971,
+      "push_latency_us": {
+        "p50": 1.0,
+        "p95": 1.2,
+        "p99": 2.0,
+        "p99.9": 66.5
+      },
+      "peak_rss_bytes": 82853888,
+      "recovery": {
+        "offset": 365532,
+        "replayed": 365533,
+        "save_ms": 0.7451,
+        "restore_ms": 0.7282,
+        "recovery_ms": 467.0082,
+        "output_and_state_match": true
+      },
+      "output_sha256": "ef26007c71caad97b0f87ab39476c1dc85b6acd4183051c27664d666d0bc284a"
+    }
+  ]
+}

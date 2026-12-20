@@ -1,0 +1,110 @@
+x-common: &common
+  restart: unless-stopped
+  cpus: 0.50
+  mem_limit: 512m
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-health: &health
+  interval: 30s
+  timeout: 15s
+  retries: 5
+  start_period: 45s
+
+services:
+  kafka:
+    <<: *common
+    image: apache/kafka:3.9.1
+    cpus: 1.0
+    mem_limit: 1536m
+    ports: ["127.0.0.1:19092:19092"]
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:19092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:19092
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    volumes: ["kafka-data:/tmp"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:9092", "--list"]
+
+  clickhouse:
+    <<: *common
+    image: clickhouse/clickhouse-server:25.8
+    cpus: 1.5
+    mem_limit: 2g
+    ports: ["127.0.0.1:18123:8123"]
+    environment:
+      CLICKHOUSE_DB: quantstream
+      CLICKHOUSE_USER: quantstream
+      CLICKHOUSE_PASSWORD: "${QS_CH_PASSWORD:-local_demo}"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./infrastructure/logging.xml:/etc/clickhouse-server/config.d/logging.xml:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'clickhouse-client --user quantstream --password "$$CLICKHOUSE_PASSWORD" --database quantstream --query "SELECT 1"']
+
+  redis:
+    <<: *common
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:16379:6379"]
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "redis-cli", "ping"]
+
+  prometheus:
+    <<: *common
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:19090:9090"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+    volumes:
+      - prometheus-data:/prometheus
+      - ./infrastructure/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"]
+
+  grafana:
+    <<: *common
+    image: grafana/grafana:12.1.1
+    ports: ["127.0.0.1:13000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${QS_GRAFANA_PASSWORD:-local_demo}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+
+volumes:
+  kafka-data:
+  clickhouse-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:

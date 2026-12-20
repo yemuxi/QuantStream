@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.runtime/
+.pytest_cache/
+.env
+*.egg-info/
+
+*.parquet
+*.sqlite3*
+*.jsonl
+.env.*

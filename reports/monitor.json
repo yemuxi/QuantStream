@@ -1,0 +1,20 @@
+{
+  "checked_utc": 1797724267.9028194,
+  "dashboard": "QuantStream | BTCUSDT replay",
+  "series": {
+    "qs_price": 2,
+    "qs_volume": 2,
+    "qs_events_total": 1,
+    "qs_latency_ms": 2,
+    "qs_lag": 2,
+    "qs_factor_value": 40,
+    "qs_factor_diff": 40,
+    "qs_quality_errors_total": 1,
+    "max(qs_factor_diff)": 1,
+    "up{job=\"quantstream\"}": 1
+  },
+  "up": [
+    "1"
+  ],
+  "sdk_rows": 10080
+}

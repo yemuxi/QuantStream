@@ -1,0 +1,525 @@
+{
+  "days": 7,
+  "dataset": "c2b933bbfbe04a28699d5f81d4a832e1f948f53b9091c32ec518063842cd3577",
+  "injected": true,
+  "injection": {
+    "moved": 616974,
+    "repeated": 123395
+  },
+  "events": 12462914,
+  "duplicates": 123395,
+  "invalid": 0,
+  "elapsed": 20.480906999997387,
+  "windows": {
+    "1": {
+      "passed": true,
+      "expected": 10080,
+      "actual": 10080,
+      "missing_columns": [],
+      "columns": {
+        "open": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "high": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "low": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "close": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "volume": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "buy_volume": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "sell_volume": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "amount": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "event_count": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "vwap": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 2.9103830456733704e-11,
+          "max_rel": 3.034927282146857e-16,
+          "valid": 10080,
+          "first": null
+        },
+        "ret": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10079,
+          "first": null
+        },
+        "log_ret": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10079,
+          "first": null
+        },
+        "sma": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.4551915228366852e-11,
+          "max_rel": 1.546944596892651e-16,
+          "valid": 10061,
+          "first": null
+        },
+        "ema": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10061,
+          "first": null
+        },
+        "momentum": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10060,
+          "first": null
+        },
+        "maximum": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10061,
+          "first": null
+        },
+        "minimum": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10061,
+          "first": null
+        },
+        "rolling_vwap": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.1641532182693481e-10,
+          "max_rel": 1.1361975778029112e-15,
+          "valid": 10061,
+          "first": null
+        },
+        "volume_ratio": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 3.552713678800501e-15,
+          "max_rel": 4.704221899739775e-16,
+          "valid": 10061,
+          "first": null
+        },
+        "intensity": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.1368683772161603e-13,
+          "max_rel": 2.21582973729761e-16,
+          "valid": 10080,
+          "first": null
+        },
+        "buy_ratio": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "imbalance": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "avg_size": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 10080,
+          "first": null
+        },
+        "std": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 3.154809746774845e-12,
+          "max_rel": 1.0789082435984173e-13,
+          "valid": 10061,
+          "first": null
+        },
+        "correlation": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 5.551115123125783e-16,
+          "max_rel": 1.5389897080686811e-13,
+          "valid": 10060,
+          "first": null
+        },
+        "deviation": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 2.220446049250313e-16,
+          "max_rel": 2.697050360139373e-10,
+          "valid": 10061,
+          "first": null
+        },
+        "rv": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.7683337433238577e-16,
+          "max_rel": 2.310841515505153e-13,
+          "valid": 10060,
+          "first": null
+        },
+        "zscore": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 9.65227897609111e-13,
+          "max_rel": 1.8189968735575585e-10,
+          "valid": 10061,
+          "first": null
+        },
+        "vwap_deviation": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.1102230246251565e-15,
+          "max_rel": 2.9929285403967125e-09,
+          "valid": 10061,
+          "first": null
+        },
+        "amihud": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 2.5849394142282115e-26,
+          "max_rel": 2.7580563599149604e-16,
+          "valid": 10060,
+          "first": null
+        }
+      },
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "duplicates": 0,
+      "reference_duplicates": 0
+    },
+    "5": {
+      "passed": true,
+      "expected": 2016,
+      "actual": 2016,
+      "missing_columns": [],
+      "columns": {
+        "open": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "high": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "low": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "close": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "volume": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "buy_volume": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "sell_volume": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "amount": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "event_count": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "vwap": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 2.9103830456733704e-11,
+          "max_rel": 2.8236349900753304e-16,
+          "valid": 2016,
+          "first": null
+        },
+        "ret": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2015,
+          "first": null
+        },
+        "log_ret": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2015,
+          "first": null
+        },
+        "sma": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.4551915228366852e-11,
+          "max_rel": 1.5421467798428892e-16,
+          "valid": 1997,
+          "first": null
+        },
+        "ema": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 1997,
+          "first": null
+        },
+        "momentum": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 1996,
+          "first": null
+        },
+        "maximum": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 1997,
+          "first": null
+        },
+        "minimum": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 1997,
+          "first": null
+        },
+        "rolling_vwap": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 4.3655745685100555e-11,
+          "max_rel": 4.486096331573484e-16,
+          "valid": 1997,
+          "first": null
+        },
+        "volume_ratio": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.7763568394002505e-15,
+          "max_rel": 4.386136349557249e-16,
+          "valid": 1997,
+          "first": null
+        },
+        "intensity": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 1.1368683772161603e-13,
+          "max_rel": 2.214908777307045e-16,
+          "valid": 2016,
+          "first": null
+        },
+        "buy_ratio": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "imbalance": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "avg_size": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "valid": 2016,
+          "first": null
+        },
+        "std": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 3.524291969370097e-12,
+          "max_rel": 4.2429961270501196e-14,
+          "valid": 1997,
+          "first": null
+        },
+        "correlation": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 3.3306690738754696e-16,
+          "max_rel": 1.6677482726748337e-13,
+          "valid": 1996,
+          "first": null
+        },
+        "deviation": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 2.220446049250313e-16,
+          "max_rel": 1.9825836446424008e-11,
+          "valid": 1997,
+          "first": null
+        },
+        "rv": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 6.938893903907228e-18,
+          "max_rel": 1.4484528769374958e-15,
+          "valid": 1996,
+          "first": null
+        },
+        "zscore": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 3.4927616354707425e-13,
+          "max_rel": 2.695430552351853e-11,
+          "valid": 1997,
+          "first": null
+        },
+        "vwap_deviation": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 4.440892098500626e-16,
+          "max_rel": 9.340468375399261e-11,
+          "valid": 1997,
+          "first": null
+        },
+        "amihud": {
+          "mismatches": 0,
+          "null_mismatches": 0,
+          "max_abs": 6.462348535570529e-27,
+          "max_rel": 2.63288930466009e-16,
+          "valid": 1996,
+          "first": null
+        }
+      },
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "duplicates": 0,
+      "reference_duplicates": 0
+    }
+  },
+  "passed": true,
+  "first": {
+    "event_count": 384,
+    "volume": 43.616,
+    "vwap": 96451.70085748349
+  }
+}
