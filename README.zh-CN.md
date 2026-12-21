@@ -4,6 +4,11 @@
 
 QuantStream 将 BTCUSDT 聚合成交实时转换为 1 分钟和 5 分钟 K 线，并增量计算 **20 项量价因子**。它通过重复、乱序、迟到和进程中断实验，检验流式结果能否逐窗口对齐独立的 Polars 批量计算。
 
+[![CI](https://github.com/yemuxi/QuantStream/actions/workflows/tests.yml/badge.svg)](https://github.com/yemuxi/QuantStream/actions/workflows/tests.yml)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-green)](pyproject.toml)
+[![20 streaming factors](https://img.shields.io/badge/Streaming%20factors-20-yellow)](reports/verify_7d.json)
+[![Stack](https://img.shields.io/badge/Stack-Kafka%20%7C%20ClickHouse%20%7C%20Polars%20%7C%20FastAPI-orange)](#系统架构)
+
 ## 系统架构
 
 ![QuantStream 实时行情、历史回放与 Kafka 集成架构](docs/architecture-zh.png)
