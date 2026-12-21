@@ -4,6 +4,11 @@
 
 QuantStream turns BTCUSDT aggregate trades into one- and five-minute bars and **20 streaming factors**. It tests whether the outputs still match an independent Polars calculation after duplicates, out-of-order events, late corrections and process failures.
 
+[![CI](https://github.com/yemuxi/QuantStream/actions/workflows/tests.yml/badge.svg)](https://github.com/yemuxi/QuantStream/actions/workflows/tests.yml)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-green)](pyproject.toml)
+[![20 streaming factors](https://img.shields.io/badge/Streaming%20factors-20-yellow)](reports/verify_7d.json)
+[![Stack](https://img.shields.io/badge/Stack-Kafka%20%7C%20ClickHouse%20%7C%20Polars%20%7C%20FastAPI-orange)](#architecture)
+
 ## Architecture
 
 ![QuantStream event-time architecture for live trades, replay and Kafka](docs/architecture-en.png)
